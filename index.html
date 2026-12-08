@@ -59,6 +59,8 @@ window.addEventListener('message',function(e){
   if(!/\.googleusercontent\.com$/.test(host)&&host!=='script.google.com')return;
   var d=e.data;if(!d)return;
   if(d.et==='ready')return moApp();
+  if(d.et==='luu'){try{if(String(d.k).indexOf('et_')===0)localStorage.setItem('etc_'+d.k,String(d.v))}catch(x){try{for(var i=localStorage.length-1;i>=0;i--){var kk=localStorage.key(i);if(kk&&kk.indexOf('etc_')===0)localStorage.removeItem(kk)}}catch(y){}}return}
+  if(d.et==='lay'){var o={};try{for(var i=0;i<localStorage.length;i++){var kk=localStorage.key(i);if(kk&&kk.indexOf('etc_')===0)o[kk.slice(4)]=localStorage.getItem(kk)}}catch(x){}try{e.source.postMessage({et:'cache',d:o},e.origin)}catch(x){}return}
   if(d.et!=='tk')return;
   try{if(d.v)localStorage.setItem('et_tk',String(d.v));else localStorage.removeItem('et_tk')}catch(x){}
 });
