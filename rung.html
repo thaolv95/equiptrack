@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thử rung iPhone</title>
+<style>
+body{margin:0;font-family:-apple-system,sans-serif;background:#F4F5F7;color:#1F2933;padding:18px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 14px;color:#4B5563;font-size:14px;line-height:1.45}
+.k{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:16px;margin-bottom:12px;font-size:17px;font-weight:600;min-height:60px;box-sizing:border-box;-webkit-user-select:none;user-select:none}
+.k b{background:#C2410C;color:#fff;border-radius:999px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex:none}
+.an{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+iframe{width:100%;height:380px;border:2px dashed #C2410C;border-radius:14px;background:#fff}
+</style>
+</head>
+<body>
+<script>var nhung=location.search.indexOf('nhung=1')>=0;</script>
+<h1 id="tt">Thử rung trên iPhone</h1>
+<p id="hd">Bấm lần lượt từng ô, mỗi ô vài lần. Ghi lại ô nào máy "tách" nhẹ.</p>
+<label class="k"><span>Ô 1 – chạm thẳng công tắc ẩn</span><b>1</b><input class="an" type="checkbox" switch></label>
+<div class="k" id="o2"><span>Ô 2 – bấm nút, máy tự bật công tắc</span><b>2</b></div>
+<label class="k" style="justify-content:flex-start"><input type="checkbox" switch style="transform:scale(1.4);margin-right:14px"><span>Ô 3 – công tắc thật của iPhone</span></label>
+<div id="nh"></div>
+<script>
+var L=document.createElement('label');L.style.cssText='position:fixed;left:-9999px;top:0';var c=document.createElement('input');c.type='checkbox';c.setAttribute('switch','');L.appendChild(c);document.body.appendChild(L);
+document.getElementById('o2').addEventListener('click',function(){L.click()});
+if(nhung){document.getElementById('tt').textContent='Trong khung (giống app thật)';document.getElementById('hd').textContent='Ô 4–6 nằm trong khung của trang khác, giống app chạy trong khung Google.';
+  [].forEach.call(document.querySelectorAll('.k b'),function(b,i){b.textContent=i+4});
+  document.querySelector('.k span').textContent='Ô 4 – chạm thẳng công tắc ẩn';document.querySelectorAll('.k span')[1].textContent='Ô 5 – bấm nút, máy tự bật công tắc';document.querySelectorAll('.k span')[2].textContent='Ô 6 – công tắc thật của iPhone';}
+else{document.getElementById('nh').innerHTML='<p style="margin-top:18px"><b>Phần dưới: chạy trong khung của trang khác</b></p><iframe src="https://thaolv95.github.io/equiptrack/rung.html?nhung=1"></iframe>'}
+</script>
+</body>
+</html>
